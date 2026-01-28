@@ -1,0 +1,117 @@
+﻿
+Setting environment for using XAMPP for Windows.
+Ardhi Kadamar@NDIKK c:\xampp
+# mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 9
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> create database db_universitas;
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [(none)]> use db_universitas;
+Database changed
+MariaDB [db_universitas]>  create table mahasiswa(
+    ->      id int primary key auto_increment,
+    ->      nama varchar(50),
+    ->      alamat text,
+    ->      tahun_lahir int,
+    ->      tahun_masuk int,
+    ->      jurusan varchar(50));
+Query OK, 0 rows affected (0.009 sec)
+
+MariaDB [db_universitas]> insert into mahasiswa(nama, alamat, tahun_lahir, tahun_masuk, jurusan) values
+    -> ('Caca', 'Bogor', '2000', '2015', 'Sastra Inggris'),
+    -> ('Cici', 'Jakarta', '2002', '2017', 'Sastra Inggris'),
+    -> ('Cece', 'Bogor', '2005', '2015', 'Informatika'),
+    -> ('Cucu', 'Depok', '2000', '2018', 'Kedokteran Gigi'),
+    -> ('Coco', 'Tanggerang', '2001', '2015', 'Sistem Informasi');
+Query OK, 5 rows affected (0.021 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MariaDB [db_universitas]> select * from mahasiswa;
++----+------+------------+-------------+-------------+------------------+
+| id | nama | alamat     | tahun_lahir | tahun_masuk | jurusan          |
++----+------+------------+-------------+-------------+------------------+
+|  1 | Caca | Bogor      |        2000 |        2015 | Sastra Inggris   |
+|  2 | Cici | Jakarta    |        2002 |        2017 | Sastra Inggris   |
+|  3 | Cece | Bogor      |        2005 |        2015 | Informatika      |
+|  4 | Cucu | Depok      |        2000 |        2018 | Kedokteran Gigi  |
+|  5 | Coco | Tanggerang |        2001 |        2015 | Sistem Informasi |
++----+------+------------+-------------+-------------+------------------+
+5 rows in set (0.000 sec)
+
+MariaDB [db_universitas]> update mahasiswa
+    -> set alamat = 'Solo'
+    -> where id = 4;
+Query OK, 1 row affected (0.072 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [db_universitas]> delete from mahasiswa
+    -> where id = 2;
+Query OK, 1 row affected (0.021 sec)
+
+MariaDB [db_universitas]> select nama, tahun_lahir, tahun_masuk from mahasiswa;
++------+-------------+-------------+
+| nama | tahun_lahir | tahun_masuk |
++------+-------------+-------------+
+| Caca |        2000 |        2015 |
+| Cece |        2005 |        2015 |
+| Cucu |        2000 |        2018 |
+| Coco |        2001 |        2015 |
++------+-------------+-------------+
+4 rows in set (0.001 sec)
+
+MariaDB [db_universitas]> select distinct jurusan from mahasiswa;
++------------------+
+| jurusan          |
++------------------+
+| Sastra Inggris   |
+| Informatika      |
+| Kedokteran Gigi  |
+| Sistem Informasi |
++------------------+
+4 rows in set (0.053 sec)
+
+MariaDB [db_universitas]> select*,
+    -> tahun_masuk - tahun_lahir as usia_saat_masuk from mahasiswa;
++----+------+------------+-------------+-------------+------------------+-----------------+
+| id | nama | alamat     | tahun_lahir | tahun_masuk | jurusan          | usia_saat_masuk |
++----+------+------------+-------------+-------------+------------------+-----------------+
+|  1 | Caca | Bogor      |        2000 |        2015 | Sastra Inggris   |              15 |
+|  3 | Cece | Bogor      |        2005 |        2015 | Informatika      |              10 |
+|  4 | Cucu | Solo       |        2000 |        2018 | Kedokteran Gigi  |              18 |
+|  5 | Coco | Tanggerang |        2001 |        2015 | Sistem Informasi |              14 |
++----+------+------------+-------------+-------------+------------------+-----------------+
+4 rows in set (0.062 sec)
+
+MariaDB [db_universitas]> select*,
+    -> tahun_masuk - tahun_lahir as usia_saat_masuk from mahasiswa order by usia_saat_masuk desc;
++----+------+------------+-------------+-------------+------------------+-----------------+
+| id | nama | alamat     | tahun_lahir | tahun_masuk | jurusan          | usia_saat_masuk |
++----+------+------------+-------------+-------------+------------------+-----------------+
+|  4 | Cucu | Solo       |        2000 |        2018 | Kedokteran Gigi  |              18 |
+|  1 | Caca | Bogor      |        2000 |        2015 | Sastra Inggris   |              15 |
+|  5 | Coco | Tanggerang |        2001 |        2015 | Sistem Informasi |              14 |
+|  3 | Cece | Bogor      |        2005 |        2015 | Informatika      |              10 |
++----+------+------------+-------------+-------------+------------------+-----------------+
+4 rows in set (0.053 sec)
+
+MariaDB [db_universitas]> select nama, jurusan, tahun_masuk - tahun_lahir as usia_saat_masuk from mahasiswa where (tahun_masuk - tahun_lahir) <=15;
++------+------------------+-----------------+
+| nama | jurusan          | usia_saat_masuk |
++------+------------------+-----------------+
+| Caca | Sastra Inggris   |              15 |
+| Cece | Informatika      |              10 |
+| Coco | Sistem Informasi |              14 |
++------+------------------+-----------------+
+3 rows in set (0.036 sec)
+
+MariaDB [db_universitas]> truncate table mahasiswa;
+Query OK, 0 rows affected (0.064 sec)
+
+MariaDB [db_universitas]>
